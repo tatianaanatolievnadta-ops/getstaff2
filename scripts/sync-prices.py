@@ -9,7 +9,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(r"d:\Getstafff\getstaff2")
+ROOT = Path(__file__).resolve().parents[1]
 JS_DIR = ROOT / "js"
 DEST = -1257786
 BATCH = 40
