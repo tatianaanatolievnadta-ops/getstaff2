@@ -322,14 +322,15 @@ function renderOrderSummaryRows(cart, city) {
     html: `
       ${itemsHtml}
       ${typeof renderCartTierSummary === 'function' ? renderCartTierSummary(cart) : ''}
-      <div class="cart-summary__row"><span>Товары</span><span>${formatPrice(subtotal)}</span></div>
+      <div class="cart-summary__row"><span>Товары (ориентир)</span><span>${formatPrice(subtotal)}</span></div>
       <div class="cart-summary__row">
         <span>Доставка (примерно)${delivery.zoneName && delivery.zone !== 'region' ? ` · ${delivery.zoneName}` : ''}</span>
         <span>${delivery.cost === 0 ? 'Бесплатно' : formatPrice(delivery.cost)}</span>
       </div>
       <p class="delivery-info__hint" style="margin:4px 0 8px">Оценка по зоне. Точную сумму и способ подтвердит менеджер. Это не расчёт API Ozon.</p>
       ${renderFreeDeliveryHint(city, subtotal, getCartCount())}
-      <div class="cart-summary__row cart-summary__total"><span>Итого</span><span>${formatPrice(total)}</span></div>
+      <div class="cart-summary__row cart-summary__total"><span>Итого (примерно)</span><span>${formatPrice(total)}</span></div>
+      ${typeof renderPriceDisclaimer === 'function' ? renderPriceDisclaimer('full') : ''}
       ${renderDeliveryInfo(delivery, city)}
     `,
     subtotal,

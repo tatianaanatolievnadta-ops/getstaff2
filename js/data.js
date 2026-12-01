@@ -132,6 +132,23 @@ function renderProductImage(product, className = '') {
 
 const SITE_DISCOUNT = 0.15;
 
+/** Пометки про ориентировочные цены (сайт ≠ финальный счёт) */
+const PRICE_NOTE_SHORT =
+  'Цена на сайте ориентировочная. Итоговую стоимость подтвердит менеджер после заявки.';
+const PRICE_NOTE_FULL =
+  'Цены на сайте носят ориентировочный характер и могут отличаться от актуальных. При заказе с сайта итоговую сумму, наличие и условия доставки уточняет менеджер по телефону или в переписке после заявки. Отправка заявки не фиксирует цену автоматически и не является оплатой.';
+
+function renderPriceDisclaimer(variant = 'short') {
+  if (variant === 'full') {
+    return `
+      <aside class="price-note price-note--full" role="note">
+        <div class="price-note__title">О цене на сайте</div>
+        <p class="price-note__text">${PRICE_NOTE_FULL}</p>
+      </aside>`;
+  }
+  return `<p class="price-note price-note--short">${PRICE_NOTE_SHORT}</p>`;
+}
+
 function getWbPrice(product) {
   return product?.price || 0;
 }
@@ -164,6 +181,7 @@ function renderProductPrices(product, large = false) {
       <span class="${oldClass}">${formatPrice(wbPrice)}</span>
       <span class="${discountClass}">−${discountPct}%${tierId === 'retail' ? ' с сайта' : ''}</span>
     </div>
+    ${large ? renderPriceDisclaimer('short') : `<span class="price-note price-note--card">ориентир</span>`}
     ${typeof renderWholesalePriceNote === 'function' && !large ? renderWholesalePriceNote(product, large) : ''}`;
 }
 

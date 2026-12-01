@@ -620,7 +620,8 @@ function initCartPage() {
       <div id="cart-summary">${summary.html}</div>
       <a href="checkout.html" class="btn btn--primary btn--block" style="margin-top:16px">Оформить заказ</a>
       <p class="form-consent" style="margin-top:12px">
-        На следующем шаге потребуется согласие на <a href="docs.html#consent">обработку персональных данных</a> и принятие <a href="docs.html#offer">оферты</a>.
+        Цены в корзине ориентировочные. На оформлении менеджер подтвердит итоговую сумму.
+        Также потребуется согласие на <a href="docs.html#consent">обработку персональных данных</a> и принятие <a href="docs.html#offer">оферты</a>.
       </p>
     </div>`;
 

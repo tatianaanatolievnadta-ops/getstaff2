@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="assets/brand/logo-mark.png">
   <link rel="apple-touch-icon" href="assets/brand/logo-mark.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261003seo">
+  <link rel="stylesheet" href="css/style.css?v=20261201price">
 </head>
 <body>
   <div class="page-header">
@@ -21,14 +21,23 @@
 
   <div class="checkout-page checkout-layout">
     <form id="checkout-form" onsubmit="submitCheckout(event)">
+      <div class="checkout-card price-note price-note--full" role="note">
+        <div class="price-note__title">О цене на сайте</div>
+        <p class="price-note__text">
+          Цены на сайте <strong>ориентировочные</strong> и могут отличаться от актуальных.
+          При заказе с сайта итоговую сумму, наличие и доставку <strong>уточняет менеджер</strong>
+          по телефону или в переписке после заявки. Отправка заявки не фиксирует цену и не является оплатой.
+        </p>
+      </div>
+
       <div class="checkout-card" id="buy-options-checkout"></div>
 
       <div class="checkout-card">
         <div class="checkout-card__title">Доставка с сайта</div>
         <p class="delivery-info__text" style="margin-bottom:16px">
-          Заказ с сайта — со скидкой <strong>−15%</strong> к цене WB.
-          Отправка <strong>1 раз в неделю</strong>. Способ доставки менеджер согласует с вами лично.
-          Ориентир по стоимости Ozon считается автоматически по городу.
+          Заказ с сайта — со скидкой примерно <strong>−15%</strong> к цене WB (ориентир).
+          Отправка <strong>1 раз в неделю</strong>. Способ доставки и итоговую стоимость менеджер согласует с вами лично.
+          Оценка доставки Ozon по городу — приблизительная.
         </p>
         <div class="form-group">
           <label for="city">Город *</label>
@@ -54,6 +63,10 @@
           <label for="phone">Телефон *</label>
           <input type="tel" id="phone" name="phone" required placeholder="+7 (___) ___-__-__">
         </div>
+        <label class="form-consent">
+          <input type="checkbox" name="price_consent" required>
+          <span>Понимаю: цены на сайте ориентировочные, итоговую сумму подтвердит менеджер</span>
+        </label>
         <label class="form-consent">
           <input type="checkbox" name="pd_consent" required>
           <span>Соглашаюсь на <a href="docs.html#consent" target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="docs.html#offer" target="_blank" rel="noopener">оферту</a></span>

@@ -2428,6 +2428,42 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
 .article-body ul, .article-body ol { margin: 0 0 14px 1.25em; padding-left: 0.25em; color: var(--gray-600); }
 .article-body li { margin-bottom: 6px; line-height: 1.55; font-size: 0.9375rem; }
 .article-body a { color: var(--green-bright); text-decoration: underline; }
+.price-note--short {
+  margin: 8px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--gray-600);
+}
+.price-note--card {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--gray-500, #6b7280);
+}
+.price-note--full {
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #f0d9a8;
+  background: #fff8eb;
+}
+.checkout-card.price-note--full { margin-bottom: 0; }
+.price-note__title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--gray-800, #1a1a1a);
+}
+.price-note__text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--gray-600);
+}
+
 .product-related { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--gray-200); }
 .product-related__title { font-size: 0.9375rem; font-weight: 700; margin-bottom: 10px; }
 .product-related__list { margin: 0; padding-left: 1.1em; color: var(--gray-600); }

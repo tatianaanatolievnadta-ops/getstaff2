@@ -24,7 +24,8 @@ function formatOrderText(payload) {
         + (payload.deliveryZone ? ', ' + payload.deliveryZone : '')
         + ', Ozon-оценка): ' + Math.round(payload.deliveryCost) + ' руб.')
       : null,
-    payload.total != null ? ('Итого с доставкой (примерно): ' + Math.round(payload.total) + ' руб.') : null,
+    payload.total != null ? ('Итого ориентир с доставкой (уточнит менеджер): ' + Math.round(payload.total) + ' руб.') : null,
+    'Цены на сайте ориентировочные — подтвердить с клиентом.',
     '',
     payload.items || null,
     payload.productName ? ('Товар: ' + payload.productName) : null,
